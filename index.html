@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELIARH · Scuola di Lingue · E.R.H.D.</title>
+<style>
+:root {
+  --bg: #f5f0e8;
+  --bg2: #ede8dc;
+  --bg3: #e5dfd0;
+  --card: #faf8f3;
+  --dark: #2a2420;
+  --mid: #5a4f45;
+  --pale: #9a8f85;
+  --gold: #b8962e;
+  --gold2: #d4aa44;
+  --border: #d8d0c0;
+  --green: #2d6a3f;
+  --header-bg: #2a2e3a;
+  --header-text: #e8dfc8;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--dark); font-family:Arial,sans-serif; font-size:14px; }
+
+/* COOKIE BANNER */
+#cookie-banner {
+  position:fixed; bottom:0; left:0; right:0; z-index:1000;
+  background:#2a2e3a; color:#e8dfc8; padding:16px 24px;
+  display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+  border-top:2px solid var(--gold);
+}
+#cookie-banner p { flex:1; font-size:13px; line-height:1.5; min-width:200px; }
+#cookie-banner p a { color:var(--gold2); text-decoration:underline; cursor:pointer; }
+.cookie-btns { display:flex; gap:8px; flex-wrap:wrap; }
+.btn-cookie {
+  padding:8px 16px; border-radius:4px; cursor:pointer;
+  font-size:12px; font-family:Arial,sans-serif; font-weight:bold;
+  border:none; white-space:nowrap;
+}
+.btn-cookie-all { background:var(--gold); color:#fff; }
+.btn-cookie-min { background:transparent; border:1px solid #888 !important; color:#ccc; }
+.btn-cookie-cfg { background:transparent; border:1px solid var(--gold) !important; color:var(--gold2); }
+
+/* LANG BAR */
+.lang-bar {
+  background:var(--header-bg); padding:6px 30px;
+  display:flex; justify-content:flex-end; gap:6px; flex-wrap:wrap;
+  align-items:center;
+}
+.lang-bar span { color:#888; font-size:11px; margin-right:4px; }
+.lang-btn {
+  background:none; border:1px solid #555; color:#aaa;
+  padding:3px 10px; border-radius:3px; cursor:pointer;
+  font-size:11px; font-family:Arial,sans-serif; transition:all 0.2s;
+}
+.lang-btn:hover, .lang-btn.active { background:var(--gold); color:#fff; border-color:var(--gold); }
+
+/* HEADER */
+header {
+  background:var(--header-bg);
+  padding:16px 30px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:12px;
+  border-bottom:2px solid var(--gold);
+}
+.logo-area { display:flex; align-items:center; gap:14px; }
+.logo-emblem {
+  width:50px; height:50px; border-radius:50%;
+  background:var(--gold); display:flex; align-items:center;
+  justify-content:center; font-size:18px; font-weight:bold;
+  color:var(--header-bg); flex-shrink:0; letter-spacing:-1px;
+}
+.logo-text h1 { font-size:20px; color:var(--gold2); letter-spacing:2px; }
+.logo-text p { font-size:10px; color:#888; letter-spacing:1px; margin-top:2px; }
+.header-btns { display:flex; gap:10px; }
+.btn-login, .btn-register {
+  padding:8px 18px; border-radius:4px; cursor:pointer;
+  font-size:13px; font-family:Arial,sans-serif; font-weight:bold;
+  transition:all 0.2s; border:none;
+}
+.btn-login { background:transparent; border:1px solid #888 !important; color:#ccc; }
+.btn-login:hover { background:#555; }
+.btn-register { background:var(--gold); color:#fff; }
+.btn-register:hover { background:var(--gold2); }
+
+/* NAV */
+nav {
+  background:var(--header-bg); border-bottom:1px solid #3a3a4a;
+  padding:0 30px; display:flex; flex-wrap:wrap; overflow-x:auto;
+}
+.nav-item {
+  padding:13px 18px; color:#aaa; cursor:pointer;
+  font-size:12px; font-weight:bold; letter-spacing:0.5px;
+  border-bottom:3px solid transparent; transition:all 0.2s;
+  white-space:nowrap; display:flex; align-items:center; gap:6px;
+}
+.nav-item:hover { color:var(--gold2); border-bottom-color:#555; }
+.nav-item.active { color:var(--gold2); border-bottom-color:var(--gold); }
+
+/* BANNER CONSTRUÇÃO */
+.banner-construcao {
+  background:linear-gradient(135deg, #2d2515, #1e1800);
+  border:1px solid var(--gold); border-left:5px solid var(--gold);
+  margin:20px 30px; padding:16px 20px; border-radius:6px;
+  display:flex; align-items:center; gap:14px;
+}
+.banner-construcao h2 { color:var(--gold2); font-size:15px; margin-bottom:3px; }
+.banner-construcao p { color:#aaa; font-size:13px; line-height:1.5; }
+
+/* MAIN */
+main { padding:0 30px 60px; }
+.page { display:none; }
+.page.active { display:block; }
+
+/* HERO */
+.hero {
+  background:linear-gradient(135deg, var(--header-bg) 0%, #1e2030 100%);
+  border-radius:8px; padding:44px 36px; text-align:center;
+  margin-bottom:28px; border:1px solid #3a3a4a;
+  position:relative; overflow:hidden;
+}
+.hero::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at center, rgba(184,150,46,0.08) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero h2 { font-size:26px; color:var(--gold2); margin-bottom:10px; letter-spacing:2px; }
+.hero p { font-size:14px; color:#ccc; max-width:580px; margin:0 auto 20px; line-height:1.7; }
+.hero-langs { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.hero-pill {
+  background:rgba(184,150,46,0.15); border:1px solid rgba(184,150,46,0.35);
+  color:var(--gold2); padding:6px 16px; border-radius:20px; font-size:13px;
+  display:flex; align-items:center; gap:6px;
+}
+
+/* CARDS GRID */
+.courses-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:20px; margin-bottom:28px;
+}
+.course-card {
+  background:var(--card); border-radius:8px; overflow:hidden;
+  cursor:pointer; transition:transform 0.2s, box-shadow 0.2s;
+  border:1px solid var(--border);
+}
+.course-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(0,0,0,0.12); }
+.card-header { padding:18px 20px; display:flex; align-items:center; gap:12px; }
+.card-flag { font-size:34px; }
+.card-header h3 { font-size:15px; color:var(--dark); font-weight:bold; }
+.card-header p { font-size:12px; color:var(--pale); margin-top:2px; }
+.card-body { padding:0 20px 16px; }
+.badges { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+.badge {
+  background:var(--bg2); color:var(--mid); padding:3px 10px;
+  border-radius:12px; font-size:11px; font-weight:bold;
+}
+.badge.hl { background:var(--gold); color:#fff; }
+.card-body p { font-size:13px; color:var(--mid); line-height:1.5; }
+.card-footer {
+  background:var(--bg2); padding:10px 20px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:12px; color:var(--mid);
+}
+.free-badge { background:var(--green); color:#fff; padding:3px 10px; border-radius:12px; font-weight:bold; }
+
+/* DETALHE DO CURSO */
+.course-detail-header {
+  background:var(--card); border-radius:8px; padding:28px;
+  margin-bottom:18px; display:flex; gap:18px; flex-wrap:wrap;
+  border:1px solid var(--border);
+}
+.big-flag { font-size:60px; flex-shrink:0; }
+.course-detail-header h2 { font-size:22px; color:var(--dark); font-weight:bold; margin-bottom:6px; }
+.detail-meta { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+.meta-pill {
+  background:var(--bg2); color:var(--mid); padding:4px 14px;
+  border-radius:20px; font-size:12px;
+}
+
+/* CERTIFICAÇÃO */
+.cert-box {
+  background:linear-gradient(135deg, #1e1a08, #2a2410);
+  border:1px solid var(--gold); border-radius:8px;
+  padding:20px 24px; margin-bottom:20px;
+  display:flex; align-items:flex-start; gap:16px;
+}
+.cert-box .ci { font-size:34px; flex-shrink:0; }
+.cert-box h4 { color:var(--gold2); font-size:15px; margin-bottom:6px; }
+.cert-box p { font-size:13px; color:#aaa; line-height:1.6; }
+.cert-box .cert-tipo {
+  background:rgba(184,150,46,0.15); border:1px solid rgba(184,150,46,0.3);
+  border-radius:6px; padding:10px 14px; margin-top:10px;
+}
+.cert-box .cert-tipo h5 { color:var(--gold2); font-size:12px; margin-bottom:4px; }
+.cert-box .cert-tipo p { font-size:12px; color:#999; }
+
+/* NIVEIS */
+.levels-section { margin-bottom:20px; }
+.levels-section h3 { color:var(--gold2); font-size:15px; margin-bottom:12px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+.level-row {
+  background:var(--card); border-radius:6px; padding:16px 18px;
+  margin-bottom:10px; border-left:4px solid var(--gold);
+  border:1px solid var(--border); border-left:4px solid var(--gold);
+}
+.level-row h4 { font-size:13px; color:var(--dark); font-weight:bold; margin-bottom:6px; }
+.level-row p { font-size:13px; color:var(--mid); line-height:1.6; }
+.mods { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.mod { background:var(--bg2); color:var(--mid); padding:2px 10px; border-radius:10px; font-size:11px; }
+
+/* SCHEDULE */
+.schedule-box {
+  background:var(--card); border-radius:8px; padding:20px 24px;
+  margin-bottom:20px; border:1px solid var(--border);
+}
+.schedule-box h3 { font-size:14px; font-weight:bold; color:var(--dark); margin-bottom:12px; }
+.schedule-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.slot {
+  background:var(--bg2); border-radius:6px; padding:12px 16px; text-align:center;
+}
+.slot .st { font-size:15px; font-weight:bold; color:var(--dark); }
+.slot .sl { font-size:11px; color:var(--pale); margin-top:2px; }
+.slot .sh { font-size:12px; color:var(--gold); margin-top:4px; font-weight:bold; }
+
+/* AI BOX */
+.ai-box {
+  background:linear-gradient(135deg, #1a2030, #151a28);
+  border:1px solid #3a4a6a; border-radius:8px;
+  padding:20px 24px; margin-bottom:20px;
+  display:flex; align-items:flex-start; gap:14px;
+}
+.ai-box .ai-i { font-size:30px; flex-shrink:0; }
+.ai-box h4 { color:#7aabff; font-size:14px; margin-bottom:6px; }
+.ai-box p { font-size:13px; color:#aaa; line-height:1.5; }
+
+/* ESPERANTO */
+.esp-hero {
+  background:linear-gradient(135deg, #003d1a, #005c28, #002d14);
+  border-radius:8px; padding:36px; margin-bottom:20px;
+  text-align:center; border:1px solid #00a83e;
+}
+.esp-hero h2 { color:#fff; font-size:24px; margin-bottom:6px; letter-spacing:2px; }
+.esp-hero .tag { color:#7dffb0; font-size:13px; font-style:italic; margin-bottom:16px; }
+.esp-stats { display:flex; gap:14px; margin-bottom:18px; flex-wrap:wrap; }
+.esp-stat { background:var(--card); border-radius:8px; padding:16px 18px; flex:1; min-width:120px; text-align:center; border:1px solid var(--border); }
+.esp-stat .n { font-size:22px; font-weight:bold; color:#009b3a; }
+.esp-stat .l { font-size:11px; color:var(--pale); margin-top:3px; }
+.esp-section { background:var(--card); border-radius:8px; padding:22px; margin-bottom:14px; border:1px solid var(--border); }
+.esp-section h3 { font-size:15px; font-weight:bold; color:var(--dark); margin-bottom:10px; padding-bottom:6px; border-bottom:2px solid #009b3a; }
+.esp-section p { font-size:13px; color:var(--mid); line-height:1.7; margin-bottom:8px; }
+.esp-section ul { padding-left:18px; }
+.esp-section ul li { font-size:13px; color:var(--mid); line-height:1.8; }
+.erhd-box {
+  background:linear-gradient(135deg, #0d2d18, #0a2012);
+  border:2px solid #009b3a; border-radius:8px;
+  padding:22px; margin-bottom:14px; text-align:center;
+}
+.erhd-box h3 { color:#7dffb0; font-size:17px; margin-bottom:10px; }
+.erhd-box p { font-size:13px; color:#a8dfc0; line-height:1.7; }
+
+/* FORMULÁRIO DE CONTATO */
+.contact-section {
+  background:var(--card); border-radius:8px; padding:28px;
+  margin-bottom:20px; border:1px solid var(--border);
+}
+.contact-section h3 { font-size:16px; font-weight:bold; color:var(--dark); margin-bottom:6px; }
+.contact-section .sub { font-size:13px; color:var(--pale); margin-bottom:20px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+.form-group { margin-bottom:14px; }
+.form-group label { display:block; font-size:12px; color:var(--mid); margin-bottom:5px; font-weight:bold; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; background:#fff; border:1px solid var(--border);
+  color:var(--dark); padding:10px 14px; border-radius:5px;
+  font-size:13px; font-family:Arial,sans-serif; outline:none;
+  transition:border-color 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--gold); }
+.form-group textarea { height:100px; resize:vertical; }
+.btn-send {
+  background:var(--gold); color:#fff; border:none;
+  padding:12px 28px; border-radius:5px; font-size:14px;
+  font-weight:bold; cursor:pointer; font-family:Arial,sans-serif;
+  transition:background 0.2s;
+}
+.btn-send:hover { background:var(--gold2); }
+.form-success {
+  background:#e8f5e9; border:1px solid #4caf50; border-radius:6px;
+  padding:14px 18px; color:#2d6a3f; font-size:13px; display:none;
+}
+
+/* POLÍTICAS */
+.policy-section {
+  background:var(--card); border-radius:8px; padding:28px;
+  margin-bottom:20px; border:1px solid var(--border);
+}
+.policy-section h2 { font-size:18px; color:var(--dark); margin-bottom:16px; padding-bottom:8px; border-bottom:2px solid var(--gold); }
+.policy-section h3 { font-size:14px; color:var(--gold); margin:16px 0 8px; }
+.policy-section p { font-size:13px; color:var(--mid); line-height:1.7; margin-bottom:8px; }
+.policy-section ul { padding-left:18px; margin-bottom:8px; }
+.policy-section ul li { font-size:13px; color:var(--mid); line-height:1.8; }
+
+/* MODAL */
+.modal-overlay {
+  position:fixed; inset:0; background:rgba(0,0,0,0.6);
+  display:none; align-items:center; justify-content:center;
+  z-index:200; padding:20px;
+}
+.modal-overlay.open { display:flex; }
+.modal {
+  background:#fff; border-radius:10px; width:100%; max-width:420px;
+  padding:30px; position:relative; border:1px solid var(--border);
+}
+.modal-close { position:absolute; top:12px; right:16px; background:none; border:none; font-size:20px; cursor:pointer; color:var(--pale); }
+.modal h2 { font-size:18px; color:var(--dark); margin-bottom:4px; }
+.modal .modal-sub { font-size:12px; color:var(--pale); margin-bottom:20px; }
+.members-note {
+  background:rgba(184,150,46,0.1); border:1px solid rgba(184,150,46,0.3);
+  border-radius:5px; padding:10px 14px; font-size:12px; color:var(--gold);
+  margin-bottom:16px;
+}
+.btn-submit {
+  width:100%; background:var(--gold); color:#fff; border:none;
+  padding:12px; border-radius:5px; font-size:14px; font-weight:bold;
+  cursor:pointer; font-family:Arial,sans-serif; transition:background 0.2s; margin-top:6px;
+}
+.btn-submit:hover { background:var(--gold2); }
+.modal-switch { text-align:center; margin-top:14px; font-size:12px; color:var(--pale); }
+.modal-switch a { color:var(--gold); cursor:pointer; text-decoration:underline; }
+
+/* BACK */
+.back-btn {
+  background:none; border:1px solid var(--border); color:var(--mid);
+  padding:7px 16px; border-radius:4px; cursor:pointer;
+  font-size:12px; font-family:Arial,sans-serif; margin-bottom:18px;
+  display:inline-flex; align-items:center; gap:6px; transition:all 0.2s;
+}
+.back-btn:hover { color:var(--gold); border-color:var(--gold); }
+
+/* FOOTER */
+footer {
+  background:var(--header-bg); border-top:2px solid var(--gold);
+  padding:20px 30px; text-align:center;
+  font-size:11px; color:#666;
+}
+footer .gold { color:var(--gold2); }
+footer a { color:var(--gold); cursor:pointer; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+
+@media(max-width:600px){
+  header, main, nav { padding-left:16px; padding-right:16px; }
+  .banner-construcao { margin:14px; }
+  .form-row { grid-template-columns:1fr; }
+  .schedule-grid { grid-template-columns:1fr; }
+  .esp-stats { flex-direction:column; }
+}
+</style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner">
+  <p>Utilizamos cookies essenciais para o funcionamento do site e, com seu consentimento, cookies analíticos para melhorar a experiência. Consulte nossa <a onclick="showPage('privacidade')">Política de Privacidade</a> e <a onclick="showPage('cookies')">Política de Cookies</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn-cookie btn-cookie-all" onclick="aceitarCookies('all')">Aceitar Todos</button>
+    <button class="btn-cookie btn-cookie-min" onclick="aceitarCookies('min')">Apenas Essenciais</button>
+    <button class="btn-cookie btn-cookie-cfg" onclick="showPage('cookies')">Configurar</button>
+  </div>
+</div>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <span>🌐</span>
+  <button class="lang-btn active" onclick="setLang('it')">IT</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+  <button class="lang-btn" onclick="setLang('eo')">EO</button>
+  <button class="lang-btn" onclick="setLang('es')">ES</button>
+  <button class="lang-btn" onclick="setLang('fr')">FR</button>
+  <button class="lang-btn" onclick="setLang('zh')">ZH</button>
+  <button class="lang-btn" onclick="setLang('ja')">JA</button>
+  <button class="lang-btn" onclick="setLang('pt')">PT</button>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-area">
+    <div class="logo-emblem">EL</div>
+    <div class="logo-text">
+      <h1>ELIARH</h1>
+      <p id="header-sub">SCUOLA DI LINGUE · E.R.H.D.</p>
+    </div>
+  </div>
+  <div class="header-btns">
+    <button class="btn-login" onclick="openModal('login')" id="btn-login-txt">Login</button>
+    <button class="btn-register" onclick="openModal('register')" id="btn-reg-txt">Registrati</button>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-item active" onclick="showPage('home')" id="nav-home">🏠 <span id="nl-home">Início</span></div>
+  <div class="nav-item" onclick="showCourse('italiano')" id="nav-it">🇮🇹 <span id="nl-it">Italiano</span></div>
+  <div class="nav-item" onclick="showCourse('frances')" id="nav-fr">🇫🇷 <span id="nl-fr">Français</span></div>
+  <div class="nav-item" onclick="showCourse('espanhol')" id="nav-es">🇪🇸 <span id="nl-es">Español</span></div>
+  <div class="nav-item" onclick="showCourse('ingles')" id="nav-en">🇬🇧 <span id="nl-en">English</span></div>
+  <div class="nav-item" onclick="showCourse('chines')" id="nav-zh">🇨🇳 <span id="nl-zh">中文</span></div>
+  <div class="nav-item" onclick="showPage('esperanto')" id="nav-eo">⭐ <span id="nl-eo">Esperanto</span></div>
+  <div class="nav-item" onclick="showPage('contato')" id="nav-ct">✉️ <span id="nl-ct">Contato</span></div>
+</nav>
+
+<!-- BANNER -->
+<div class="banner-construcao">
+  <div style="font-size:28px">🏗️</div>
+  <div>
+    <h2 id="ban-title">Site em Construção</h2>
+    <p id="ban-text">Nossa escola de idiomas está sendo preparada. Em breve, videoaulas completas com agente de IA dedicado. Registre-se para ser notificado.</p>
+  </div>
+</div>
+
+<main>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h2 id="hero-title">ESCOLA DE IDIOMAS E.R.H.D.</h2>
+    <p id="hero-text">Ensino de línguas gratuito e exclusivo para membros da Entidade Religiosa Harmonia Divina. Do básico ao nível colegial, com agente de IA dedicado em cada curso.</p>
+    <div class="hero-langs">
+      <div class="hero-pill">🇮🇹 Italiano</div>
+      <div class="hero-pill">🇫🇷 Français</div>
+      <div class="hero-pill">🇪🇸 Español</div>
+      <div class="hero-pill">🇬🇧 English</div>
+      <div class="hero-pill">🇨🇳 中文</div>
+      <div class="hero-pill">⭐ Esperanto</div>
+    </div>
+  </div>
+  <div class="courses-grid">
+    <div class="course-card" onclick="showCourse('italiano')">
+      <div class="card-header"><span class="card-flag">🇮🇹</span><div><h3>Italiano</h3><p>Lingua della cultura e della fede</p></div></div>
+      <div class="card-body"><div class="badges"><span class="badge">A1</span><span class="badge">A2</span><span class="badge hl">B1</span><span class="badge hl">B2</span></div><p>Do básico à fluência. Língua oficial da Santa Sé e da cultura europeia clássica.</p></div>
+      <div class="card-footer"><span>📹 Videoaulas em módulos</span><span class="free-badge">Gratuito</span></div>
+    </div>
+    <div class="course-card" onclick="showCourse('frances')">
+      <div class="card-header"><span class="card-flag">🇫🇷</span><div><h3>Français</h3><p>La langue de la diplomatie</p></div></div>
+      <div class="card-body"><div class="badges"><span class="badge">A1</span><span class="badge">A2</span><span class="badge hl">B1</span><span class="badge hl">B2</span></div><p>Língua da diplomacia e das artes. Falada em 5 continentes por 300 milhões de pessoas.</p></div>
+      <div class="card-footer"><span>📹 Videoaulas em módulos</span><span class="free-badge">Gratuito</span></div>
+    </div>
+    <div class="course-card" onclick="showCourse('espanhol')">
+      <div class="card-header"><span class="card-flag">🇪🇸</span><div><h3>Español</h3><p>La lengua de los pueblos</p></div></div>
+      <div class="card-body"><div class="badges"><span class="badge">A1</span><span class="badge">A2</span><span class="badge hl">B1</span><span class="badge hl">B2</span></div><p>Segunda língua mais falada do mundo. Essencial para membros na América Latina.</p></div>
+      <div class="card-footer"><span>📹 Videoaulas em módulos</span><span class="free-badge">Gratuito</span></div>
+    </div>
+    <div class="course-card" onclick="showCourse('ingles')">
+      <div class="card-header"><span class="card-flag">🇬🇧</span><div><h3>English</h3><p>The language of the world</p></div></div>
+      <div class="card-body"><div class="badges"><span class="badge">A1</span><span class="badge">A2</span><span class="badge hl">B1</span><span class="badge hl">B2</span></div><p>Língua universal da tecnologia e comunicação global entre membros de todos os continentes.</p></div>
+      <div class="card-footer"><span>📹 Videoaulas em módulos</span><span class="free-badge">Gratuito</span></div>
+    </div>
+    <div class="course-card" onclick="showCourse('chines')">
+      <div class="card-header"><span class="card-flag">🇨🇳</span><div><h3>中文 · Chinês</h3><p>普通话 — Mandarim</p></div></div>
+      <div class="card-body"><div class="badges"><span class="badge">A1</span><span class="badge">A2</span><span class="badge hl">B1</span><span class="badge hl">B2</span></div><p>Mandarim padrão. A língua mais falada no mundo em número de falantes nativos.</p></div>
+      <div class="card-footer"><span>📹 Videoaulas em módulos</span><span class="free-badge">Gratuito</span></div>
+    </div>
+    <div class="course-card" onclick="showPage('esperanto')" style="border:2px solid #009b3a">
+      <div class="card-header" style="background:linear-gradient(135deg,#003d1a,#004d20)"><span class="card-flag">⭐</span><div><h3 style="color:#7dffb0">Esperanto</h3><p style="color:#a8dfc0">Lingua liturgica ufficiale E.R.H.D.</p></div></div>
+      <div class="card-body" style="background:#f0faf4"><div class="badges"><span class="badge">Fundamentos</span><span class="badge hl" style="background:#009b3a">Litúrgico</span><span class="badge hl" style="background:#009b3a">Avançado</span></div><p style="color:var(--mid)">Língua litúrgica oficial da E.R.H.D. Neutro, universal e espiritualmente significativo.</p></div>
+      <div class="card-footer" style="background:#e0f5e9"><span style="color:#2d6a3f;font-weight:bold">⭐ CURSO PRINCIPAL</span><span class="free-badge">Gratuito</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CURSO DETALHE -->
+<div class="page" id="page-course">
+  <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+  <div id="course-content"></div>
+</div>
+
+<!-- ESPERANTO -->
+<div class="page" id="page-esperanto">
+  <button class="back-btn" onclick="showPage('home')">← Voltar / Reen / Back</button>
+  <div class="esp-hero">
+    <div style="font-size:52px;margin-bottom:10px">⭐</div>
+    <h2>ESPERANTO</h2>
+    <div class="tag">La Lingvo de la Harmonio · A Língua da Harmonia · The Language of Harmony</div>
+  </div>
+  <div class="esp-stats">
+    <div class="esp-stat"><div class="n">2M+</div><div class="l">Falantes fluentes (2026)</div></div>
+    <div class="esp-stat"><div class="n">120+</div><div class="l">Países com comunidades</div></div>
+    <div class="esp-stat"><div class="n">1887</div><div class="l">Ano de criação</div></div>
+    <div class="esp-stat"><div class="n">137</div><div class="l">Anos de evolução</div></div>
+  </div>
+  <div class="esp-section">
+    <h3>📖 Origem e História</h3>
+    <p>O Esperanto foi criado em 1887 pelo oftalmologista polonês <strong>Ludwig Lazarus Zamenhof</strong>, publicado sob o pseudônimo <em>Doktoro Esperanto</em> (Doutor Esperançoso). Seu objetivo era criar uma língua neutra, fácil de aprender e capaz de unir povos de diferentes culturas.</p>
+    <p>Zamenhof cresceu em Białystok, cidade dividida por conflitos entre diversas etnias. Esta experiência motivou a criação de uma língua que eliminasse as barreiras linguísticas como fonte de desentendimento entre os povos.</p>
+  </div>
+  <div class="esp-section">
+    <h3>🔧 Estrutura Linguística</h3>
+    <ul>
+      <li><strong>16 regras gramaticais</strong> sem exceções</li>
+      <li><strong>Sistema de afixos</strong> — prefixos e sufixos criam palavras novas de forma previsível</li>
+      <li><strong>Fonética regular</strong> — cada letra representa sempre o mesmo som</li>
+      <li><strong>Raízes internacionais</strong> — latim, grego, alemão, francês e línguas eslavas</li>
+      <li>Tempo médio de aprendizado: <strong>150 a 200 horas</strong> para fluência básica</li>
+    </ul>
+  </div>
+  <div class="esp-section">
+    <h3>🌐 Nível Cultural e Global em 2026</h3>
+    <ul>
+      <li>Wikipedia em Esperanto com mais de 340.000 artigos</li>
+      <li>Suportado por Google Translate e modelos de IA com qualidade crescente</li>
+      <li>Universidades na Europa, Brasil, Japão e China oferecem cursos formais</li>
+      <li>Comunidades ativas em todos os 5 continentes</li>
+    </ul>
+  </div>
+  <div class="esp-section">
+    <h3>🧠 Facilidade de Assimilação</h3>
+    <p>O Esperanto funciona como uma <em>língua-ponte</em>: aprendê-lo primeiro facilita o aprendizado posterior de qualquer outra língua até 30% mais rapidamente. <strong>Crianças a partir de 5 anos</strong> demonstram facilidade natural pela ausência de irregularidades.</p>
+  </div>
+  <div class="erhd-box">
+    <div style="font-size:44px;margin-bottom:10px">✦</div>
+    <h3>Esperanto — Língua Litúrgica Oficial da E.R.H.D.</h3>
+    <p>A Entidade Religiosa Harmonia Divina adota o Esperanto como sua língua litúrgica oficial. Por sua neutralidade cultural e ausência de vinculação a qualquer nação ou etnia, expressa com precisão o princípio de harmonia universal que fundamenta a E.R.H.D.</p>
+    <p style="margin-top:10px">Todos os membros da entidade em todos os continentes são encorajados a aprender o Esperanto como instrumento de comunhão espiritual e comunicação fraterna universal.</p>
+  </div>
+  <div class="cert-box">
+    <div class="ci">🎓</div>
+    <div style="flex:1">
+      <h4>Certificação Dupla — E.R.H.D. · ELIARH</h4>
+      <div class="cert-tipo">
+        <h5>1ª CERTIFICAÇÃO — E.R.H.D. · ELIARH</h5>
+        <p>Emitida internamente ao concluir cada módulo. Reconhecida em todos os templos e sedes globais da entidade. Válida como comprovação de formação espiritual e litúrgica no idioma.</p>
+      </div>
+      <div class="cert-tipo" style="margin-top:8px">
+        <h5>2ª CERTIFICAÇÃO — ÓRGÃO EDUCACIONAL OFICIAL DO PAÍS</h5>
+        <p>Mediante aprovação em prova física presencial realizada em sede ou templo credenciado da E.R.H.D. Reconhecimento civil e legal conforme a legislação do país do membro.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<div class="page" id="page-contato">
+  <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+  <div class="contact-section">
+    <h3 id="ct-title">✉️ Entre em Contato</h3>
+    <p class="sub" id="ct-sub">Dúvidas sobre os cursos, acesso de membros ou informações sobre a E.R.H.D. — envie sua mensagem.</p>
+    <div id="form-success" class="form-success">✅ Mensagem enviada com sucesso! Responderemos em breve.</div>
+    <form id="contact-form" onsubmit="enviarContato(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome completo *</label>
+          <input type="text" id="ct-nome" required placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label>E-mail *</label>
+          <input type="email" id="ct-email" required placeholder="seu@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Cidade</label>
+          <input type="text" id="ct-cidade" placeholder="Sua cidade">
+        </div>
+        <div class="form-group">
+          <label>País *</label>
+          <input type="text" id="ct-pais" required placeholder="Seu país">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Assunto *</label>
+        <select id="ct-assunto" required>
+          <option value="">Selecione o assunto</option>
+          <option>Informações sobre os cursos</option>
+          <option>Acesso de membro E.R.H.D.</option>
+          <option>Certificação</option>
+          <option>Agente de IA</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensagem *</label>
+        <textarea id="ct-msg" required placeholder="Sua mensagem..."></textarea>
+      </div>
+      <button type="submit" class="btn-send">Enviar Mensagem</button>
+    </form>
+  </div>
+</div>
+
+<!-- PRIVACIDADE -->
+<div class="page" id="page-privacidade">
+  <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+  <div class="policy-section">
+    <h2>Política de Privacidade</h2>
+    <p><strong>Última atualização:</strong> Abril de 2026 · Válida para todos os 5 continentes</p>
+    <h3>1. Responsável pelo Tratamento</h3>
+    <p>ELIARH · Entidade Religiosa Harmonia Divina (E.R.H.D.) — idiomas.eliarh.it. Contato: c.salvati40@gmail.com</p>
+    <h3>2. Dados Coletados</h3>
+    <ul>
+      <li>Dados de cadastro: nome, e-mail, celular, país, número de membro E.R.H.D.</li>
+      <li>Dados de uso: páginas visitadas, idioma selecionado, progresso nos cursos</li>
+      <li>Dados de formulário de contato: nome, e-mail, cidade, país, assunto e mensagem</li>
+    </ul>
+    <h3>3. Finalidade do Tratamento</h3>
+    <ul>
+      <li>Prestação dos serviços educacionais gratuitos exclusivos a membros</li>
+      <li>Comunicação sobre cursos, certificações e atualizações</li>
+      <li>Cumprimento de obrigações legais aplicáveis</li>
+    </ul>
+    <h3>4. Base Legal (LGPD · GDPR · CCPA e equivalentes)</h3>
+    <p>O tratamento de dados baseia-se no consentimento do titular, na execução de contrato (acesso aos cursos) e no legítimo interesse da entidade religiosa para seus membros.</p>
+    <h3>5. Compartilhamento de Dados</h3>
+    <p>Os dados não são vendidos, cedidos ou compartilhados com terceiros para fins comerciais. Podem ser compartilhados exclusivamente com autoridades competentes mediante obrigação legal.</p>
+    <h3>6. Direitos do Titular</h3>
+    <ul>
+      <li>Acesso, correção, exclusão e portabilidade dos dados</li>
+      <li>Revogação do consentimento a qualquer momento</li>
+      <li>Oposição ao tratamento e limitação do uso</li>
+    </ul>
+    <p>Para exercer seus direitos, entre em contato: c.salvati40@gmail.com</p>
+    <h3>7. Retenção de Dados</h3>
+    <p>Os dados são mantidos enquanto o membro estiver ativo na E.R.H.D. ou pelo prazo mínimo exigido pela legislação aplicável do país do membro.</p>
+    <h3>8. Segurança</h3>
+    <p>Adotamos medidas técnicas e organizacionais adequadas para proteger os dados contra acesso não autorizado, perda ou destruição.</p>
+    <h3>9. Cookies</h3>
+    <p>Consulte nossa <a onclick="showPage('cookies')" style="color:var(--gold);cursor:pointer">Política de Cookies</a> para informações detalhadas.</p>
+  </div>
+</div>
+
+<!-- COOKIES -->
+<div class="page" id="page-cookies">
+  <button class="back-btn" onclick="showPage('home')">← Voltar</button>
+  <div class="policy-section">
+    <h2>Política de Cookies</h2>
+    <p><strong>Última atualização:</strong> Abril de 2026</p>
+    <h3>O que são Cookies</h3>
+    <p>Cookies são pequenos arquivos de texto armazenados no seu dispositivo quando visita um site. Utilizamos cookies para garantir o funcionamento correto da plataforma e melhorar sua experiência.</p>
+    <h3>Tipos de Cookies que Utilizamos</h3>
+    <h3>🔒 Cookies Essenciais (sempre ativos)</h3>
+    <ul>
+      <li><strong>session_id</strong> — mantém sua sessão ativa durante a navegação</li>
+      <li><strong>lang_pref</strong> — lembra o idioma de interface selecionado</li>
+      <li><strong>cookie_consent</strong> — registra sua preferência de cookies</li>
+    </ul>
+    <h3>📊 Cookies Analíticos (requerem consentimento)</h3>
+    <ul>
+      <li><strong>_analytics</strong> — contagem de visitas e páginas mais acessadas (dados anônimos)</li>
+      <li><strong>course_progress</strong> — progresso nos módulos dos cursos</li>
+    </ul>
+    <h3>Suas Escolhas</h3>
+    <p>Você tem o direito de aceitar todos os cookies, apenas os essenciais, ou configurar suas preferências individualmente. Esta escolha pode ser alterada a qualquer momento.</p>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn-send" onclick="aceitarCookies('all')">Aceitar Todos</button>
+      <button class="btn-send" style="background:var(--mid)" onclick="aceitarCookies('min')">Apenas Essenciais</button>
+    </div>
+    <h3>Como Remover Cookies</h3>
+    <p>Você pode remover ou bloquear cookies a qualquer momento pelas configurações do seu navegador. Isso pode afetar o funcionamento de algumas funcionalidades do site.</p>
+    <h3>Contato</h3>
+    <p>Dúvidas sobre cookies: c.salvati40@gmail.com</p>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <p><span class="gold">ELIARH</span> · Escola de Idiomas · <span class="gold">E.R.H.D.</span></p>
+  <p style="margin-top:6px">Acesso exclusivo para membros · Cursos gratuitos · 5 continentes</p>
+  <p style="margin-top:6px">
+    idiomas.eliarh.it &nbsp;·&nbsp;
+    <a onclick="showPage('privacidade')">Política de Privacidade</a> &nbsp;·&nbsp;
+    <a onclick="showPage('cookies')">Política de Cookies</a> &nbsp;·&nbsp;
+    <a onclick="showPage('contato')">Contato</a>
+  </p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-register">
+      <h2>Registrar-se</h2>
+      <p class="modal-sub">Acesso exclusivo para membros da E.R.H.D.</p>
+      <div class="members-note">🔒 Área restrita a membros registrados da Entidade Religiosa Harmonia Divina.</div>
+      <div class="form-group"><label>Nome completo</label><input type="text" placeholder="Seu nome"></div>
+      <div class="form-group"><label>Celular / WhatsApp</label><input type="tel" placeholder="+55 11 99999-9999"></div>
+      <div class="form-group"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+      <div class="form-group"><label>Senha</label><input type="password" placeholder="Mínimo 8 caracteres"></div>
+      <div class="form-group"><label>Número de membro E.R.H.D.</label><input type="text" placeholder="Código de membro"></div>
+      <button class="btn-submit">Solicitar Acesso</button>
+      <div class="modal-switch">Já é membro? <a onclick="switchModal('login')">Fazer Login</a></div>
+    </div>
+    <div id="modal-login" style="display:none">
+      <h2>Login</h2>
+      <p class="modal-sub">Acesso exclusivo para membros da E.R.H.D.</p>
+      <div class="members-note">🔒 Área restrita a membros da Entidade Religiosa Harmonia Divina.</div>
+      <div class="form-group"><label>E-mail ou Celular</label><input type="text" placeholder="Email ou celular"></div>
+      <div class="form-group"><label>Senha</label><input type="password" placeholder="Sua senha"></div>
+      <button class="btn-submit">Entrar</button>
+      <div class="modal-switch">Não é membro? <a onclick="switchModal('register')">Solicitar Registro</a></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// TRADUÇÕES
+var T = {
+  it:{hs:'SCUOLA DI LINGUE · E.R.H.D.',bt:'Sito in Costruzione',bp:'La nostra scuola di lingue è in preparazione. Presto videolezioni complete con agente AI.',ht:'SCUOLA DI LINGUE E.R.H.D.',hx:'Insegnamento linguistico gratuito ed esclusivo per i membri.',home:'Home',it:'Italiano',fr:'Francese',es:'Spagnolo',en:'Inglese',zh:'Cinese',eo:'Esperanto',ct:'Contatto',li:'Accedi',re:'Registrati'},
+  en:{hs:'LANGUAGE SCHOOL · E.R.H.D.',bt:'Site Under Construction',bp:'Our language school is being prepared. Full video lessons with AI agent coming soon.',ht:'E.R.H.D. LANGUAGE SCHOOL',hx:'Free language education exclusively for members of the Divine Harmony Religious Entity.',home:'Home',it:'Italian',fr:'French',es:'Spanish',en:'English',zh:'Chinese',eo:'Esperanto',ct:'Contact',li:'Login',re:'Register'},
+  eo:{hs:'LINGVOSCOLO · E.R.H.D.',bt:'Retejo Konstruiĝas',bp:'Nia lingvoscolo estas preparata. Baldaŭ kompletaj videolecionoj kun AI-agento.',ht:'LINGVOSCOLO E.R.H.D.',hx:'Senpaga lingvoinstruado ekskluzive por membroj de la E.R.H.D.',home:'Hejmo',it:'Itala',fr:'Franca',es:'Hispana',en:'Angla',zh:'Ĉina',eo:'Esperanto',ct:'Kontakto',li:'Ensaluti',re:'Registriĝi'},
+  es:{hs:'ESCUELA DE IDIOMAS · E.R.H.D.',bt:'Sitio en Construcción',bp:'Nuestra escuela de idiomas se está preparando. Próximamente videoclases completas.',ht:'ESCUELA DE IDIOMAS E.R.H.D.',hx:'Enseñanza de idiomas gratuita y exclusiva para miembros de la E.R.H.D.',home:'Inicio',it:'Italiano',fr:'Francés',es:'Español',en:'Inglés',zh:'Chino',eo:'Esperanto',ct:'Contacto',li:'Acceder',re:'Registrarse'},
+  fr:{hs:'ÉCOLE DE LANGUES · E.R.H.D.',bt:'Site en Construction',bp:'Notre école de langues est en préparation. Bientôt des cours vidéo complets avec agent IA.',ht:'ÉCOLE DE LANGUES E.R.H.D.',hx:"Enseignement linguistique gratuit et exclusif pour les membres de l'E.R.H.D.",home:'Accueil',it:'Italien',fr:'Français',es:'Espagnol',en:'Anglais',zh:'Chinois',eo:'Espéranto',ct:'Contact',li:'Connexion',re:"S'inscrire"},
+  zh:{hs:'语言学校 · E.R.H.D.',bt:'网站建设中',bp:'我们的语言学校正在筹备中。即将推出完整视频课程及AI辅助教学。',ht:'E.R.H.D. 语言学校',hx:'免费语言教育，专为神圣和谐宗教实体成员提供。',home:'首页',it:'意大利语',fr:'法语',es:'西班牙语',en:'英语',zh:'中文',eo:'世界语',ct:'联系',li:'登录',re:'注册'},
+  ja:{hs:'言語学校 · E.R.H.D.',bt:'サイト構築中',bp:'語学学校は準備中です。まもなくAIエージェント付きのビデオレッスンが開始されます。',ht:'E.R.H.D. 語学学校',hx:'神聖調和宗教体のメンバー専用の無料語学教育。',home:'ホーム',it:'イタリア語',fr:'フランス語',es:'スペイン語',en:'英語',zh:'中国語',eo:'エスペラント',ct:'連絡',li:'ログイン',re:'登録'},
+  pt:{hs:'ESCOLA DE IDIOMAS · E.R.H.D.',bt:'Site em Construção',bp:'Nossa escola de idiomas está sendo preparada. Em breve, videoaulas completas com agente de IA.',ht:'ESCOLA DE IDIOMAS E.R.H.D.',hx:'Ensino de línguas gratuito e exclusivo para membros da Entidade Religiosa Harmonia Divina.',home:'Início',it:'Italiano',fr:'Francês',es:'Espanhol',en:'Inglês',zh:'Chinês',eo:'Esperanto',ct:'Contato',li:'Login',re:'Registrar-se'},
+};
+
+function setLang(l) {
+  var t = T[l];
+  document.querySelectorAll('.lang-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelector('.lang-btn[onclick="setLang(\''+l+'\')"]').classList.add('active');
+  document.getElementById('header-sub').textContent = t.hs;
+  document.getElementById('ban-title').textContent = t.bt;
+  document.getElementById('ban-text').textContent = t.bp;
+  document.getElementById('hero-title').textContent = t.ht;
+  document.getElementById('hero-text').textContent = t.hx;
+  document.getElementById('nl-home').textContent = t.home;
+  document.getElementById('nl-it').textContent = t.it;
+  document.getElementById('nl-fr').textContent = t.fr;
+  document.getElementById('nl-es').textContent = t.es;
+  document.getElementById('nl-en').textContent = t.en;
+  document.getElementById('nl-zh').textContent = t.zh;
+  document.getElementById('nl-eo').textContent = t.eo;
+  document.getElementById('nl-ct').textContent = t.ct;
+  document.getElementById('btn-login-txt').textContent = t.li;
+  document.getElementById('btn-reg-txt').textContent = t.re;
+}
+
+// CURSOS
+var CURSOS = {
+  italiano:{flag:'🇮🇹',nome:'Italiano',native:'Lingua Italiana',desc:'A língua italiana carrega séculos de cultura, arte, música e espiritualidade. Língua oficial do Vaticano e da Santa Sé, é também o idioma da ópera, da Renascença e do humanismo europeu.',b1:'Nível intermediário — comunicação cotidiana, leitura de textos culturais e religiosos, conversação em situações variadas.',b2:'Nível avançado — fluência em discussões complexas, compreensão de textos literários e litúrgicos, produção escrita elaborada.',m1:['Gramática essencial','Vocabulário cotidiano','Pronúncia','Leitura básica','Conversação','Escrita simples'],m2:['Textos literários','Expressão formal','Debate','Escrita avançada','Cultura e história','Linguagem litúrgica']},
+  frances:{flag:'🇫🇷',nome:'Français',native:'Langue Française',desc:'O francês é a língua da diplomacia, das artes e da filosofia. Falado por mais de 300 milhões de pessoas em 5 continentes, é língua oficial de 29 países e de organismos internacionais.',b1:'Nível intermediário — comunicação em contextos formais e informais, compreensão de textos, conversação fluente.',b2:'Nível avançado — expressão fluente e espontânea, compreensão de textos complexos, produção de textos estruturados.',m1:['Fonética francesa','Gramática base','Vocabulário temático','Leitura e compreensão','Conversação','Escrita cotidiana'],m2:['Textos filosóficos','Linguagem formal','Literatura francesa','Comunicação profissional','Cultura francófona','Escrita elaborada']},
+  espanhol:{flag:'🇪🇸',nome:'Español',native:'Lengua Española',desc:'O espanhol é a segunda língua mais falada no mundo com mais de 500 milhões de falantes nativos. Essencial para membros em toda a América Latina, Espanha e comunidades hispânicas globais.',b1:'Nível intermediário — comunicação clara sobre assuntos familiares, leitura de textos diretos, conversação espontânea.',b2:'Nível avançado — expressão fluente e natural, compreensão de textos complexos e abstratos, produção escrita detalhada.',m1:['Gramática essencial','Vocabulário cotidiano','Fonética','Leitura e escrita','Conversação','Cultura hispânica'],m2:['Literatura hispânica','Expressão formal','Debate','Escrita avançada','Variedades do espanhol','Textos religiosos']},
+  ingles:{flag:'🇬🇧',nome:'English',native:'English Language',desc:'O inglês é a língua franca global da tecnologia, negócios, ciência e comunicação internacional. Essencial para membros da E.R.H.D. em todos os continentes.',b1:'Nível intermediário — comunicação eficaz, compreensão de textos informativos, conversação sobre ampla variedade de assuntos.',b2:'Nível avançado — fluência e espontaneidade, compreensão de textos complexos, expressão clara e elaborada.',m1:['Essential Grammar','Everyday Vocabulary','Pronunciation','Reading & Listening','Conversation','Basic Writing'],m2:['Academic Texts','Formal Communication','Debate','Advanced Writing','Cultural Context','Religious Texts']},
+  chines:{flag:'🇨🇳',nome:'中文 · Chinês',native:'普通话 (Pǔtōnghuà)',desc:'O Mandarim padrão é a língua mais falada no mundo em número de falantes nativos — mais de 900 milhões. Com a crescente influência da China no cenário global, é uma ferramenta estratégica de primeira ordem.',b1:'Nível intermediário — comunicação em situações cotidianas, leitura em caracteres simplificados (HSK 3-4), conversação.',b2:'Nível avançado — expressão fluente em contextos variados, leitura de textos elaborados, escrita de caracteres com precisão (HSK 5-6).',m1:['Pinyin e Pronúncia','Caracteres básicos','Gramática estrutural','Vocabulário cotidiano','Conversação','HSK 3'],m2:['Caracteres avançados','Textos formais','Cultura chinesa','Expressão escrita','Linguagem comercial','HSK 5-6']},
+};
+
+function showCourse(id) {
+  var c = CURSOS[id]; if(!c) return;
+  var mods1 = c.m1.map(function(m){ return '<span class="mod">'+m+'</span>'; }).join('');
+  var mods2 = c.m2.map(function(m){ return '<span class="mod">'+m+'</span>'; }).join('');
+  document.getElementById('course-content').innerHTML =
+    '<div class="course-detail-header">'+
+    '<span class="big-flag">'+c.flag+'</span>'+
+    '<div style="flex:1">'+
+    '<h2>'+c.nome+'</h2>'+
+    '<div style="font-size:12px;color:var(--pale);margin-bottom:8px">'+c.native+'</div>'+
+    '<p style="font-size:13px;color:var(--mid);line-height:1.6;margin-bottom:12px">'+c.desc+'</p>'+
+    '<div class="detail-meta"><span class="meta-pill">📹 Videoaulas</span><span class="meta-pill">🤖 Agente IA</span><span class="meta-pill">🆓 Gratuito</span><span class="meta-pill">👥 Membros E.R.H.D.</span><span class="meta-pill">🎓 Certificação Dupla</span></div>'+
+    '</div></div>'+
+    '<div class="cert-box"><div class="ci">🎓</div><div style="flex:1">'+
+    '<h4>Certificação Dupla Oficial</h4>'+
+    '<div class="cert-tipo"><h5>1ª CERTIFICAÇÃO — E.R.H.D. · ELIARH</h5><p>Emitida ao concluir cada módulo. Reconhecida em todos os templos e sedes globais da entidade.</p></div>'+
+    '<div class="cert-tipo" style="margin-top:8px"><h5>2ª CERTIFICAÇÃO — ÓRGÃO EDUCACIONAL OFICIAL DO PAÍS</h5><p>Mediante aprovação em prova física presencial em sede ou templo credenciado da E.R.H.D. Reconhecimento civil e legal conforme a legislação do país do membro.</p></div>'+
+    '</div></div>'+
+    '<div class="levels-section"><h3>Estrutura de Níveis — QECR</h3>'+
+    '<div class="level-row"><h4>🟢 Nível A1 / A2 — Básico (a partir de 5 anos)</h4><p>Introdução completa ao idioma. Vocabulário fundamental, pronúncia, estruturas simples. Conteúdo lúdico para crianças, direto e prático para adultos.</p><div class="mods"><span class="mod">Alfabeto e Sons</span><span class="mod">Saudações</span><span class="mod">Números</span><span class="mod">Família</span><span class="mod">Rotina</span><span class="mod">Frases básicas</span></div></div>'+
+    '<div class="level-row"><h4>🔵 Nível B1 — Intermediário</h4><p>'+c.b1+'</p><div class="mods">'+mods1+'</div></div>'+
+    '<div class="level-row"><h4>🟡 Nível B2 — Avançado / Colegial</h4><p>'+c.b2+'</p><div class="mods">'+mods2+'</div></div>'+
+    '</div>'+
+    '<div class="schedule-box"><h3>📅 Carga Horária Recomendada</h3><div class="schedule-grid"><div class="slot"><div class="st">🌅 Matutino</div><div class="sl">Turno da manhã</div><div class="sh">1 hora/dia</div></div><div class="slot"><div class="st">🌙 Noturno</div><div class="sl">Turno da noite</div><div class="sh">até 2 horas/dia</div></div></div></div>'+
+    '<div class="ai-box"><div class="ai-i">🤖</div><div><h4>Agente de IA — Tutor Personalizado</h4><p>Agente de inteligência artificial dedicado, integrado via API. Acompanha o progresso módulo a módulo, aplica exercícios interativos e adapta o ritmo ao aluno.</p></div></div>';
+  showPage('course');
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  if(id==='home') document.getElementById('nav-home').classList.add('active');
+  if(id==='esperanto') document.getElementById('nav-eo').classList.add('active');
+  if(id==='contato') document.getElementById('nav-ct').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function openModal(t){ document.getElementById('modal-overlay').classList.add('open'); switchModal(t); }
+function closeModal(){ document.getElementById('modal-overlay').classList.remove('open'); }
+function switchModal(t){ document.getElementById('modal-register').style.display=t==='register'?'block':'none'; document.getElementById('modal-login').style.display=t==='login'?'block':'none'; }
+document.getElementById('modal-overlay').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+
+// CONTATO
+function enviarContato(e) {
+  e.preventDefault();
+  var nome = document.getElementById('ct-nome').value;
+  var email = document.getElementById('ct-email').value;
+  var cidade = document.getElementById('ct-cidade').value;
+  var pais = document.getElementById('ct-pais').value;
+  var assunto = document.getElementById('ct-assunto').value;
+  var msg = document.getElementById('ct-msg').value;
+  var mailto = 'mailto:c.salvati40@gmail.com'+
+    '?subject=ELIARH+Escola+de+Idiomas+|+'+encodeURIComponent(assunto)+
+    '&body='+encodeURIComponent('Nome: '+nome+'\nE-mail: '+email+'\nCidade: '+cidade+'\nPaís: '+pais+'\n\n'+msg);
+  window.location.href = mailto;
+  document.getElementById('form-success').style.display='block';
+  document.getElementById('contact-form').reset();
+  setTimeout(function(){ document.getElementById('form-success').style.display='none'; }, 5000);
+}
+
+// COOKIES
+function aceitarCookies(tipo) {
+  localStorage.setItem('cookie_consent', tipo);
+  document.getElementById('cookie-banner').style.display='none';
+}
+window.addEventListener('load', function() {
+  if(localStorage.getItem('cookie_consent')) {
+    document.getElementById('cookie-banner').style.display='none';
+  }
+});
+</script>
+</body>
+</html>
